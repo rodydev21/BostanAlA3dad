@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لعبة العشرات والآحاد</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="game-container">
+    <div class="score-container">
+      <div class="coins">
+        <img src="assets/coin.png" alt="عملات"/>
+        <span id="coins-count">0</span>
+      </div>
+    </div>
+
+    <div class="target-number">
+      <h2>الرقم المطلوب:</h2>
+      <div id="number-to-build">14</div>
+    </div>
+
+    <!-- منطقة اللعب: عمود دودات يسار + عمود بيوت يمين -->
+    <div class="game-area layout-2cols">
+      <!-- عمود الدودات (يسار) -->
+      <div class="column worms-column">
+        <div class="lane">
+          <div class="lane-title blue">الآحاد (أزرق)</div>
+          <div class="worm" id="blue-worm">
+            <img src="assets/blue-worm-head.png" class="worm-head" alt="رأس الدودة الزرقاء">
+            <div class="worm-body-container" id="blue-worm-body"></div>
+          </div>
+        </div>
+
+        <div class="lane">
+          <div class="lane-title red">العشرات (أحمر)</div>
+          <div class="worm" id="red-worm">
+            <img src="assets/red-worm-head.png" class="worm-head" alt="رأس الدودة الحمراء">
+            <div class="worm-body-container" id="red-worm-body"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- عمود البيوت (يمين) -->
+      <div class="column houses-column">
+        <div class="house-slot">
+          <img src="assets/apple-house.png" class="house" id="blue-house" alt="بيت التفاحة">
+          <div class="house-popup" id="blue-popup">🎉</div>
+        </div>
+        <div class="house-slot">
+          <img src="assets/watermelon-house.png" class="house" id="red-house" alt="بيت البطيخة">
+          <div class="house-popup" id="red-popup">👍</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- عناصر التحكم -->
+    <div class="controls">
+      <div class="controls-row">
+        <button id="add-red" class="big-btn red">＋ العشرات (أحمر)</button>
+        <button id="remove-red" class="big-btn red ghost">－ العشرات</button>
+      </div>
+      <div class="controls-row">
+        <button id="add-blue" class="big-btn blue">＋ الآحاد (أزرق)</button>
+        <button id="remove-blue" class="big-btn blue ghost">－ الآحاد</button>
+      </div>
+      <button id="submit" class="big-btn submit-btn">🎯 تأكيد الإجابة</button>
+    </div>
+  </div>
+
+  <!-- طبقات التأثيرات -->
+  <canvas class="celebration" id="celebration"></canvas>
+
+  <div class="wrong-answer" id="wrong-answer">إجابة خاطئة! حاول مرة أخرى</div>
+
+  <!-- الصوتيات -->
+  <audio id="correct-sound" src="assets/sounds/correct.mp3"></audio>
+  <audio id="wrong-sound" src="assets/sounds/wrong.mp3"></audio>
+  <audio id="add-piece-sound" src="assets/sounds/pop.mp3"></audio>
+  <audio id="remove-piece-sound" src="assets/sounds/woosh.mp3"></audio>
+  <audio id="background-music" loop src="assets/sounds/background.mp3"></audio>
+
+  <!-- Firebase SDKs (Compat لسهولة الاستخدام على GitHub Pages) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+
+  <!-- ملف إعدادات فايربيس (املئيه بمفاتيح مشروعك) -->
+  <script src="firebase-config.js"></script>
+
+  <!-- منطق اللعبة + الربط بفايربيس -->
+  <script src="game.js"></script>
+</body>
+</html>

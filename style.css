@@ -1,0 +1,175 @@
+/* الأساسيات */
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(180deg, #a8e6ff, #fcefee);
+  margin: 0;
+  color: #2c3e50;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { color: #2c3e50; }
+
+/* أزرار عامة */
+.btn { display:inline-block; padding:12px 24px; margin:10px; border-radius:30px; text-decoration:none; font-weight:bold; transition:.3s; border:none; cursor:pointer; }
+.btn:hover { transform:scale(1.05); box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+
+/* اللعبة */
+.game-container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  position: relative;
+  backdrop-filter: blur(8px);
+  animation: popIn 0.6s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.score-container { display:flex; justify-content:flex-end; }
+.coins {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(90deg, #ffe259, #ffa751);
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(255,165,81,0.4);
+  gap: 6px;
+  font-weight: bold;
+  color: #5a3e00;
+}
+
+.coins img { width:22px; }
+.target-number { text-align:center; margin:10px 0 24px; }
+.target-number h2 { margin:0; font-size:18px; color:#34495e; }
+#number-to-build {
+  font-size: 56px;
+  font-weight: 800;
+  color: #ff4757;
+  letter-spacing: 2px;
+  text-shadow: 0 3px 8px rgba(255,71,87,0.3);
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.game-area.layout-2cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:center; min-height:420px; margin-top:12px; }
+.column { width:100%; height:100%; display:flex; flex-direction:column; gap:32px; }
+.worms-column .lane { position:relative; min-height:160px; padding:8px 8px 12px; border-radius:14px; background:linear-gradient(180deg, #f9fbff, #f3f7ff); border:1px solid #e9f0ff; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.5); }
+.lane-title { position:absolute; top:-12px; right:14px; padding:4px 10px; border-radius:999px; font-size:13px; color:#fff; box-shadow:0 3px 10px rgba(0,0,0,0.08); }
+.lane-title.blue{background:#4d96ff;} .lane-title.red{background:#ff6b6b;}
+.worm { position:relative; display:flex; flex-direction:column; align-items:center; transition:transform .35s ease; will-change:transform; }
+.worm-head { width:76px; }
+.worm-body-container { display:flex; flex-direction:column; align-items:center; margin-top:-8px; }
+.worm-body-piece { width:58px; height:38px; margin-top:-18px; background-size:contain; background-repeat:no-repeat; background-position:center; }
+.worm-body-piece.red{background-image:url('assets/red-worm-body.png');}
+.worm-body-piece.blue{background-image:url('assets/blue-worm-body.png');}
+
+.houses-column { display:flex; flex-direction:column; gap:48px; }
+.house-slot { position:relative; display:flex; justify-content:center; align-items:center; min-height:180px; }
+.house { width:190px; filter:drop-shadow(0 6px 12px rgba(0,0,0,0.12)); }
+.house-popup { position:absolute; bottom:6px; right:50%; transform:translateX(50%) scale(.5); width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,.95); display:grid; place-items:center; font-size:40px; font-weight:700; opacity:0; transition:.45s ease; box-shadow:0 10px 40px rgba(0,0,0,.18); }
+.house-popup.show{ opacity:1; transform:translateX(50%) scale(1); }
+
+.controls { display:grid; gap:12px; margin-top:10px; }
+.controls-row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.big-btn {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 18px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.15);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.big-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.big-btn:active {
+  transform: translateY(3px) scale(0.98);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+}
+
+.submit-btn{background:#51cf66; color:#fff; box-shadow:0 5px 0 #2f9e44; margin:6px auto 0; min-width:280px;}
+
+.celebration {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s;
+  z-index: 999;
+}
+
+.wrong-answer {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%) scale(0.8);
+  background: #e74c3c;
+  color: #fff;
+  font-weight: 800;
+  padding: 16px 24px;
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity .25s, transform .25s;
+  z-index: 1000;
+}
+
+.wrong-answer.show {
+  opacity: 1;
+  transform: translate(-50%,-50%) scale(1);
+}
+
+
+/* لوحة التحكم */
+.admin-container { max-width:1100px; margin:30px auto; padding:20px; background:#fff; border-radius:18px; box-shadow:0 6px 30px rgba(0,0,0,0.08); }
+.stats-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:20px 0; }
+.stat-box { text-align:center; padding:18px; background:#f8f9fa; border-radius:14px; box-shadow:0 3px 10px rgba(0,0,0,0.05); }
+.stat-value { font-size:36px; font-weight:800; margin-top:8px; }
+.correct { color:#27ae60; } .wrong { color:#e74c3c; }
+
+.table-container { margin-top:24px; }
+.table-wrapper { overflow:auto; border-radius:12px; border:1px solid #e9f0ff; background:#fafcff; }
+.students-table { width:100%; border-collapse:collapse; min-width:740px; }
+.students-table th, .students-table td { padding:12px 10px; border-bottom:1px solid #eef2ff; font-size:14px; text-align:center; }
+.students-table thead th { background:#f2f7ff; font-weight:800; }
+
+.reset-btn { background:#e74c3c; color:#fff; padding:12px 25px; border:none; border-radius:30px; font-size:1rem; cursor:pointer; display:block; margin:24px auto; transition:.3s; }
+.reset-btn:hover { background:#c0392b; }
+
+.game-link-container { margin-top: 24px; text-align:center; }
+.link-box { display:flex; justify-content:center; margin-top: 10px; gap:0; }
+.link-box input { flex:1; max-width:640px; padding:12px 15px; border:2px solid #3498db; border-radius:30px 0 0 30px; font-size:1rem; outline:none; }
+.link-box button { padding:12px 20px; background:#3498db; color:#fff; border:none; border-radius:0 30px 30px 0; cursor:pointer; font-size:1rem; transition:.3s; }
+.link-box button:hover { background:#2980b9; }
+
+/* استجابة */
+@media (max-width: 900px) {
+  .game-area.layout-2cols { grid-template-columns:1fr; }
+  .houses-column { flex-direction:row; justify-content:space-evenly; }
+  .house { width:150px; }
+  #number-to-build { font-size:46px; }
+  .worm-head { width:64px; }
+  .worm-body-piece { width:48px; height:32px; }
+}
+.worm {
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
